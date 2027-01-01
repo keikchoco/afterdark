@@ -42,9 +42,9 @@ export function Hero() {
             transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
             <Photo
-              src={undefined}
+              src={"/hero.png"}
               alt="A raised arm wearing a red wristband in a red-lit club"
-              className="aspect-[4/3.5] w-full"
+              className="aspect-4/3.5 w-full"
             >
               <div className="flex h-full flex-col justify-end gap-2 p-5 sm:p-10">
                 <motion.div

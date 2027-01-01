@@ -20,12 +20,12 @@ export function Field({
           error ? "border-signal" : "border-signal/40"
         }`}
       />
-      {error && <span className="mt-1 block text-xs text-signal">{error}</span>}
+      {error && <span role="alert" className="mt-1 block text-xs text-signal">{error}</span>}
     </label>
   );
 }
 
-/** Pill-style single or multi choice. */
+/** Numbered list of answers, single or multi choice. Long lists use two columns. */
 export function Choices({
   label,
   options,
@@ -48,26 +48,34 @@ export function Choices({
   return (
     <fieldset>
       <legend className={labelCls}>{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => {
+      <div className={`grid gap-2.5 ${options.length > 6 ? "grid-cols-2" : ""}`}>
+        {options.map((o, i) => {
           const on = value.includes(o);
           return (
             <motion.button
               key={o}
               type="button"
-              whileTap={{ scale: 0.94 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => toggle(o)}
               aria-pressed={on}
-              className={`rounded-sm border px-3 py-2 text-sm transition-colors ${
-                on ? "border-signal bg-signal text-blush" : "border-signal/40 text-blush/80 hover:border-blush/60"
+              className={`flex w-full min-w-0 items-center gap-3 rounded-md border-2 px-3 py-2.5 text-left font-medium transition-colors ${
+                on ? "border-signal bg-signal/25 text-blush" : "border-signal/30 text-blush/85 hover:border-blush/50"
               }`}
             >
+              <span
+                aria-hidden
+                className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-xs transition-colors ${
+                  on ? "bg-signal text-blush" : "bg-blush/10 text-blush/70"
+                }`}
+              >
+                {i + 1}
+              </span>
               {o}
             </motion.button>
           );
         })}
       </div>
-      {error && <span className="mt-1 block text-xs text-signal">{error}</span>}
+      {error && <span role="alert" className="mt-1 block text-xs text-signal">{error}</span>}
     </fieldset>
   );
 }
@@ -81,7 +89,7 @@ export function Scale({
 }: {
   left: string;
   right: string;
-  value: number;
+  value?: number;
   onChange: (v: number) => void;
 }) {
   return (
@@ -137,7 +145,7 @@ export function Checkbox({
         />
         <span className="[&_a]:text-signal [&_a]:underline">{children}</span>
       </label>
-      {error && <span className="ml-7 mt-1 block text-xs text-signal">{error}</span>}
+      {error && <span role="alert" className="ml-7 mt-1 block text-xs text-signal">{error}</span>}
     </div>
   );
 }

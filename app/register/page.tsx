@@ -14,7 +14,7 @@ export default function RegisterPage() {
     <MotionProvider>
       <div className="flex flex-1 flex-col bg-ink text-blush">
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 overflow-x-clip">
           <div className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
             <RegisterFlow />
           </div>

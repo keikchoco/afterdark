@@ -27,6 +27,7 @@ export function Venue() {
       </div>
       <Reveal delay={0.1}>
         <Photo
+          src={"/athmosphere.png"}
           alt="Friends laughing while pouring red drinks from a tower at Centro Bar"
           className="aspect-[4/2.4] w-full"
         />
